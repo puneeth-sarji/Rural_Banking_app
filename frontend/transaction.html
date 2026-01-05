@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Transaction | Rural Banking</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="accessibility.css" />
     <script src="languages.js"></script>
 </head>
 
@@ -36,6 +37,13 @@
                 <label data-translate="recipientName">Recipient Name (for transfers)</label>
                 <input type="text" id="recipientName" data-translate="recipientPlaceholder"
                     placeholder="Enter recipient name" />
+                <label>Or Enter Account Number</label>
+                <input type="text" id="recipientAccountNumber"
+                    placeholder="Enter account number (e.g., RB123456789012)" />
+                <button type="button" class="btn" onclick="lookupAccountNumber()" style="margin-top: 10px;">
+                    Lookup Account
+                </button>
+                <div id="accountDetails" style="margin-top: 10px;"></div>
             </div>
             <div id="merchantRow" style="display:none;">
                 <label data-translate="billerMerchant">Biller/Merchant (for bills)</label>

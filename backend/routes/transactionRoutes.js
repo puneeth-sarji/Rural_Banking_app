@@ -7,12 +7,17 @@ const {
     getAllTransactions,
     getTransactionById,
 } = require('../controllers/transactionController');
+const {
+    transactionLimiter,
+    validateTransfer,
+    handleValidationErrors,
+} = require('../middleware/security');
 
 // GET /api/transactions/balance/:userId
 router.get('/balance/:userId', getBalance);
 
-// POST /api/transactions/transfer
-router.post('/transfer', makeTransfer);
+// POST /api/transactions/transfer - with rate limiting and validation
+router.post('/transfer', transactionLimiter, validateTransfer, handleValidationErrors, makeTransfer);
 
 // GET /api/transactions/statement/:userId
 router.get('/statement/:userId', getMiniStatement);
@@ -24,5 +29,3 @@ router.get('/all/:userId', getAllTransactions);
 router.get('/lookup/:transactionId', getTransactionById);
 
 module.exports = router;
-
-

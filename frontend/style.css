@@ -493,3 +493,133 @@ h2::before {
     font-size: 16px;
     font-weight: 600;
 }
+
+/* Auth Forms Styling */
+.auth-form {
+    background: linear-gradient(180deg, rgba(26, 28, 34, 0.95), rgba(18, 20, 26, 0.95));
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    margin: 20px 0;
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.auth-form h3 {
+    color: #d4af37;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.auth-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form label {
+    color: #e5e7ee;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 0 0 14px 0;
+    font-size: 16px;
+    border: 1.5px solid #3a3d45;
+    border-radius: 10px;
+    background: rgba(20, 22, 28, 0.95);
+    color: #f2f4f8;
+    transition: all 0.3s ease;
+}
+
+.auth-form input:focus {
+    border-color: #d4af37;
+    outline: 2px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.15);
+}
+
+.auth-form input::placeholder {
+    color: #9aa1af;
+}
+
+fieldset {
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+    background: rgba(14, 15, 18, 0.5);
+}
+
+fieldset legend {
+    color: #d4af37;
+    font-weight: 600;
+    padding: 0 8px;
+    font-size: 14px;
+}
+
+.auth-form .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.auth-form .row input {
+    margin: 0;
+}
+
+.auth-form .row button {
+    margin: 0;
+}
+
+.auth-form .btn {
+    padding: 14px 18px;
+    font-size: 16px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .auth-form {
+        padding: 20px;
+    }
+
+    .auth-form .row {
+        grid-template-columns: 1fr;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+}
+
+/* Message styling */
+#message {
+    padding: 12px;
+    margin: 14px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    display: none;
+}
+
+#message.error {
+    background: rgba(255, 107, 107, 0.15);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    display: block;
+}
+
+#message.success {
+    background: rgba(76, 175, 80, 0.15);
+    color: #4caf50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    display: block;
+}

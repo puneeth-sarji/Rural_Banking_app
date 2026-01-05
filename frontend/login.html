@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login | Rural Banking</title>
+    <title>Login / Signup | Rural Banking</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="accessibility.css" />
     <script src="languages.js"></script>
 </head>
 
@@ -27,35 +28,88 @@
             </nav>
         </div>
     </header>
+
     <div class="container">
         <h2 data-translate="loginSignup">Login / Signup</h2>
-        <form id="authForm">
-            <label data-translate="name">Name</label>
-            <input type="text" id="name" data-translate="namePlaceholder" placeholder="Enter your name" required />
-            <label data-translate="pin">PIN</label>
-            <input type="password" id="pin" data-translate="pinPlaceholder" placeholder="4-digit PIN" minlength="4"
-                maxlength="6" required />
-            <div class="row">
-                <button type="button" class="btn" onclick="signup()" data-translate="signup">Signup</button>
-                <button type="button" class="btn primary" onclick="login()" data-translate="login">Login</button>
-            </div>
-        </form>
-        <p id="message"></p>
-        <a class="link" href="index.html" data-translate="back">Back</a>
+
+        <!-- Simple Login Form -->
+        <div id="loginForm" class="auth-form">
+            <h3>Login to Your Account</h3>
+            <form id="authForm">
+                <label data-translate="name">Name</label>
+                <input type="text" id="name" data-translate="namePlaceholder" placeholder="Enter your name" required />
+                
+                <label data-translate="pin">PIN</label>
+                <input type="password" id="pin" data-translate="pinPlaceholder" placeholder="4-digit PIN" minlength="4"
+                    maxlength="6" required />
+                
+                <div class="row">
+                    <button type="button" class="btn" onclick="toggleForms()" data-translate="signup">Create New Account</button>
+                    <button type="button" class="btn primary" onclick="login()" data-translate="login">Login</button>
+                </div>
+            </form>
+            <p id="message"></p>
+        </div>
+
+        <!-- Extended Signup Form -->
+        <div id="signupForm" class="auth-form" style="display: none;">
+            <h3>Create New Account</h3>
+            <form id="signupFormElement">
+                <fieldset>
+                    <legend>Required Information</legend>
+                    <label data-translate="name">Full Name *</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" required />
+                    
+                    <label data-translate="pin">PIN (4-6 digits) *</label>
+                    <input type="password" id="signupPin" placeholder="Create a PIN" minlength="4" maxlength="6" required />
+                </fieldset>
+
+                <fieldset>
+                    <legend>KYC Information (Optional)</legend>
+                    <label>Aadhar Number (12 digits)</label>
+                    <input type="text" id="aadhar" placeholder="Enter Aadhar number" maxlength="12" />
+                    
+                    <label>Mobile Number</label>
+                    <input type="tel" id="mobile" placeholder="Enter mobile number" />
+                    
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Enter email" />
+                    
+                    <label>Address</label>
+                    <input type="text" id="address" placeholder="Street address" />
+                    
+                    <div class="row">
+                        <input type="text" id="city" placeholder="City" />
+                        <input type="text" id="state" placeholder="State" />
+                        <input type="text" id="pincode" placeholder="Pincode" />
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <button type="button" class="btn" onclick="toggleForms()">Back to Login</button>
+                    <button type="button" class="btn primary" onclick="signupExtended()">Create Account</button>
+                </div>
+            </form>
+            <p id="message"></p>
+        </div>
+
+        <a class="link" href="index.html" data-translate="back">Back to Home</a>
     </div>
+
     <footer class="home-footer">
         <div class="home-footer__inner">
             <div class="home-brand">Rural<span>Bank</span></div>
             <div class="home-footer__links">
                 <a href="index.html" data-translate="home">Home</a>
                 <a href="login.html" data-translate="login">Login</a>
-                <a href="dashboard.html" data-translate="dashboard">Dashboard</a>
-                <a href="transaction.html" data-translate="transfers">Transfers</a>
+                <a href="about.html" data-translate="about">About</a>
+                <a href="contact.html" data-translate="contact">Contact</a>
             </div>
             <div class="home-footer__copy">© <span id="year-login"></span> <span
                     data-translate="copyright">RuralBank</span></div>
         </div>
     </footer>
+
     <script>
         document.getElementById('year-login').textContent = new Date().getFullYear();
     </script>

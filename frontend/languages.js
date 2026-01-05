@@ -66,7 +66,29 @@ const translations = {
         success: "Success",
         loading: "Loading...",
         notFound: "Not found",
-        serverError: "Server error"
+        serverError: "Server error",
+
+        // New UX strings
+        confirmTransaction: "Are you sure you want to complete this transaction?",
+        confirmAmount: "Amount: ₹",
+        confirmTo: "To:",
+        confirmCancel: "Cancel",
+        confirmProceed: "Proceed",
+        accountLocked: "Account is locked. Please try again later.",
+        invalidCredentials: "Invalid name or PIN",
+        insufficientBalance: "Insufficient balance for this transaction",
+        transactionSuccess: "Transaction successful!",
+        transactionFailed: "Transaction failed",
+        pleaseWait: "Please wait...",
+        loadingBalance: "Loading balance...",
+        loadingTransactions: "Loading transactions...",
+        noTransactions: "No transactions found",
+        enterAmount: "Please enter a valid amount",
+        enterRecipient: "Please enter recipient name",
+        enterMerchant: "Please enter merchant name",
+        recipientNotFound: "Recipient not found. Please check the name.",
+        validationError: "Please check your input and try again",
+        networkError: "Network error. Please check your connection.",
     },
 
     hi: {

@@ -1,0 +1,152 @@
+/* ======================== ACCESSIBILITY ENHANCEMENTS ======================== */
+
+/* Focus states for keyboard navigation */
+.btn:focus,
+input:focus,
+button:focus {
+    outline: 3px solid #d4af37;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+    body {
+        background: #000;
+        color: #fff;
+    }
+
+    .btn {
+        background: #ffff00;
+        color: #000;
+        border: 2px solid #000;
+    }
+
+    .card {
+        background: #1a1a1a;
+        border: 2px solid #fff;
+    }
+
+    input {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Loading spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    border-top-color: #d4af37;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error and success states */
+.error-message {
+    color: #ff6b6b;
+    font-weight: 600;
+    margin: 12px 0;
+    padding: 12px;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #ff6b6b;
+}
+
+.success-message {
+    color: #4caf50;
+    font-weight: 600;
+    margin: 12px 0;
+    padding: 12px;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #4caf50;
+}
+
+/* Disabled button state */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* List styling for transactions */
+#allTransactions,
+#statement {
+    list-style: none;
+    padding: 0;
+}
+
+#allTransactions li,
+#statement li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    margin: 10px 0;
+    background: linear-gradient(180deg, rgba(26, 28, 34, 0.9), rgba(18, 20, 26, 0.9));
+    border: 1px solid rgba(192, 166, 66, 0.28);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: background 0.3s ease;
+}
+
+#allTransactions li:hover,
+#statement li:hover {
+    background: linear-gradient(180deg, rgba(36, 38, 44, 0.9), rgba(28, 30, 36, 0.9));
+}
+
+/* Responsive button sizing for touch */
+@media (max-width: 480px) {
+    .btn {
+        padding: 18px 20px;
+        font-size: 16px;
+        min-height: 50px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Text sizing utility */
+.text-large {
+    font-size: 1.1em;
+}
+
+.text-xlarge {
+    font-size: 1.3em;
+}
+
+/* Visual feedback for interactive elements */
+button,
+.btn,
+input {
+    cursor: pointer;
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.98);
+}
